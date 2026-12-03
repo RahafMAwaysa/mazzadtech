@@ -70,9 +70,11 @@ function Profile({ userId }: { userId: string }) {
   const { data, isLoading } = useQuery({
     queryKey: ["supplier-profile", userId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("supplier_profiles").select("*").eq("user_id", userId).maybeSingle();
+      const { data, error } = await supabase.from("supplier_profiles").select("id, user_id, company_name, alias, categories, city, verified, rating, completed_orders, response_rate, created_at, verification_status, verification_note").eq("user_id", userId).maybeSingle();
       if (error) throw error;
-      return data;
+      if (!data) return data;
+      const { data: contactPhone } = await supabase.rpc("get_supplier_contact_phone", { _user_id: userId });
+      return { ...data, contact_phone: (contactPhone as string | null) ?? null };
     },
   });
 

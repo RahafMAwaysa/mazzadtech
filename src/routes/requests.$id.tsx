@@ -80,11 +80,11 @@ function RequestOffers() {
       if (!supplierIds.length) return { request, offers: typedOffers, suppliers: [] as SupplierRow[], reviewCountsBySupplier: new Map<string,number>() };
       const [{ data: suppliers, error: se }, { data: ratings, error: re }] = await Promise.all([
         supabase.from("supplier_profiles").select("user_id,alias,rating,verified,completed_orders").in("user_id", supplierIds),
-        (supabase as any).from("ratings").select("ratee_id").in("ratee_id", supplierIds).eq("rater_role", "customer"),
+        supabase.rpc("get_supplier_review_counts", { p_supplier_ids: supplierIds }),
       ]);
       if (se) throw se; if (re) throw re;
       const counts = new Map<string,number>();
-      for (const row of ratings ?? []) counts.set(row.ratee_id, (counts.get(row.ratee_id) ?? 0) + 1);
+      for (const row of ratings ?? []) counts.set(row.supplier_id, Number(row.review_count));
       return { request, offers: typedOffers, suppliers: (suppliers ?? []) as SupplierRow[], reviewCountsBySupplier: counts };
     },
   });

@@ -866,6 +866,18 @@ export type Database = {
         Args: { _amount: number; _order_id: string; _supplier_id: string }
         Returns: undefined
       }
+      get_commission_rates: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          customer_pct: number
+          delivery_pct: number
+          supplier_pct: number
+        }[]
+      }
+      get_supplier_contact_phone: {
+        Args: { _user_id: string }
+        Returns: string
+      }
       get_supplier_review_counts: {
         Args: { p_supplier_ids: string[] }
         Returns: {

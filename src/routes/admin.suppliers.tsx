@@ -47,7 +47,7 @@ function Body() {
     queryFn: async () => {
       const { data: suppliers, error } = await supabase
         .from("supplier_profiles")
-        .select("*")
+        .select("id, user_id, company_name, alias, categories, city, verified, rating, completed_orders, response_rate, created_at, verification_status, verification_note")
         .order("verification_status", { ascending: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
