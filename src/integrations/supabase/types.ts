@@ -895,6 +895,10 @@ export type Database = {
           stars: number
         }[]
       }
+      has_offer_from_supplier: {
+        Args: { _supplier_id: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
