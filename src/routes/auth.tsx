@@ -57,7 +57,7 @@ function passwordStrength(password: string) {
 }
 
 function AuthPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [role, setRole] = useState<SignupRole>("customer");
@@ -190,7 +190,7 @@ function AuthPage() {
     <AppShell role={null} signedIn={false}>
       <Page>
         <div className="pt-6 text-center">
-          <h1 className="font-display text-2xl font-semibold">{t("appName")}</h1>
+          <h1 className="font-display text-2xl font-semibold">{lang === "ar" ? `تسجيل الدخول إلى ${t("appName")}` : `Sign in to ${t("appName")}`}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{t("tagline")}</p>
         </div>
 

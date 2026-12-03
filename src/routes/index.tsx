@@ -8,16 +8,20 @@ import { useSession } from "@/lib/session";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "dazzaM — AI reverse auction for electronics" },
+      { title: "dazzaM — Reverse auction marketplace for electronics" },
+      { name: "description", content: "Post the laptop, phone or camera you want and let verified suppliers in Palestine bid. Compare AI-ranked offers and pay securely." },
+      { property: "og:title", content: "dazzaM — Reverse auction marketplace for electronics" },
+      { property: "og:description", content: "Post the device you want, let verified suppliers bid, and pick the best AI-ranked offer on dazzaM." },
+      { property: "og:url", content: "https://dazzam.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://dazzam.lovable.app/" }],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Describe the device you need in your own words and let verified suppliers compete with their best offers on laptops, phones, cameras and more.",
-      },
-      { property: "og:title", content: "dazzaM — AI reverse auction for electronics" },
-      {
-        property: "og:description",
-        content: "Describe the device you need in your own words and let verified suppliers compete with their best offers on laptops, phones, cameras and more.",
+        type: "application/ld+json",
+        children: JSON.stringify([
+          { "@context": "https://schema.org", "@type": "WebSite", name: "dazzaM", url: "https://dazzam.lovable.app/" },
+          { "@context": "https://schema.org", "@type": "Organization", name: "dazzaM", url: "https://dazzam.lovable.app/", logo: "https://dazzam.lovable.app/branding/logo.png" },
+        ]),
       },
     ],
   }),
